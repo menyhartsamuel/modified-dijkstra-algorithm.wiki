@@ -40,18 +40,18 @@ A kupac adatszerkezetet a következő privát metódusok tartják fent: `Felcsú
 A csúcs indexét, szülőjét illetve az elérés megbízhatóságát tárolja. Értelmezve van rá a kisebb/nagyobb operátor ami az elérés megbízhatósága szerint rendez, illetve egyenlő/nem egyenlő operátor, ami az adattagok teljes egyenlőségét vizsgálja.
 ## A feladat megoldása:
 Egy kommunikációs hálózatot egy `G=(V,E)` irányított, élsúlyozott gráffal adunk meg. Minden `(u,v)` eleme `E` él rendelkezik egy `0 <= r(u,v) <=1` kapcsolat értékkel, amely az `u` csúcsból a `v` csúcsba vezető kommunikációs csatorna megbízhatóságát fejezi ki. Az `r(u,v)`-t annak valószínűségeként értelmezhetjük, hogy az `u`-ból `v`-be vezető csatornán az adat nem sérül meg, és feltesszük, hogy ezek a valószínűségek függetlenek. 
+> (A továbbiakban a Dijsktraban használt távolságra megbízhatóságként fogok hivatkozni)
 
 A feladatot megoldásához a Dijsktra algoritmus használható, az alábbi módosításokkal: 
-(A továbbiakban a Dijsktraban használt távolságra megbízhatóságként fogok hivatkozni)
 * A kezdő csúcs megbízhatósága 0-ról 1-re állítása 
 * Az összes többi csúcs megbízhatóságát végtelenről 0-ra állítása 
 * A prioritási sornál min sor helyett max sor választása és új megbízhatóság meghatározásánál ’kisebb’ helyett ’nagyobb’ reláció használata 
 * Új megbízhatóság számítása összeadás helyett szorzással 
-
-További optimalizálási módosítás: az algoritmus elején csak a kezdőcsúcsot rakjuk be a sorba, majd amikor egy csúcshoz érve új megbízhatóság értéket kapunk, akkor azt is berakjuk, később pedig csak módosítjuk. 
-
+**További optimalizálási módosítás:** az algoritmus elején csak a kezdőcsúcsot rakjuk be a sorba, majd amikor egy csúcshoz érve új megbízhatóság értéket kapunk, akkor azt is berakjuk, később pedig csak módosítjuk. 
+### Algoritmus és elemzése
+![](https://github.com/menyhartsamuel/modified-dijkstra-algorithm/blob/master/documentation/struktogram.png)
 `𝑇(𝑛)=𝑂(𝑛+1+1+𝑛∗log2𝑛+5∗𝑒+𝑒∗log2𝑛)=𝑂((𝑛+𝑒)∗log2𝑛))`
 
-Tehát összesen a műveletigény: `O((𝑛+𝑒)∗log2𝑛)`
-
-Megjegyzés: A helyreállítás függvényem tartalmaz egy lineáris keresést, így művelet igénye: `O(log2𝑛+𝑛)` Ez a függvény `e−n+1`-szer lesz meghívva a programban (ha `e<n` akkor pedig egyszer sem). Ez ritka gráfok esetén elenyésző, így az műveletigény számításnál kihagytam, viszont sűrű gráfok esetén `O(𝑛2∗log2𝑛)`-ről `𝑛3`-re ronthatja az algoritmust. Sűrű gráfok esetén érdemes az algoritmust rendezetlen tömb + szomszédsági mátrix reprezentációval megírni.
+**Tehát összesen a műveletigény:** `O((𝑛+𝑒)∗log2𝑛)`
+### Megjegyzés 
+A helyreállítás függvényem tartalmaz egy lineáris keresést, így művelet igénye: `O(log2𝑛+𝑛)` Ez a függvény `e−n+1`-szer lesz meghívva a programban (ha `e<n` akkor pedig egyszer sem). Ez ritka gráfok esetén elenyésző, így az műveletigény számításnál kihagytam, viszont sűrű gráfok esetén `O(𝑛2∗log2𝑛)`-ről `𝑛3`-re ronthatja az algoritmust. Sűrű gráfok esetén érdemes az algoritmust rendezetlen tömb + szomszédsági mátrix reprezentációval megírni.
